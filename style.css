@@ -1,0 +1,158 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corrección global de body y html */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: rgb(252, 242, 223);
+}
+
+/* Estilos existentes */
+h1 {
+    color: rgb(171, 88, 102);
+    font-family: "fantasy", Georgia;
+    font-size: 30px;
+    font-weight: bold;
+    font-style: normal;
+    text-align: center;
+    text-decoration: underline;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+p {
+    color: rgb(204, 122, 136);
+    font-family: "fantasy", Georgia, Times New Roman, Times, serif;
+    font-size: 20px;
+    font-weight: bold;
+    font-style: normal;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.2;
+    text-transform: capitalize;
+}
+
+a {
+    color: rgb(114, 146, 211);
+    font-family: "fantasy", Georgia, Times New Roman, Times, serif;
+    font-size: 20px;
+    font-weight: bold;
+    font-style: normal;
+    text-align: center;
+    text-decoration: underline;
+    line-height: 1.2;
+    text-transform: capitalize;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.formulario {
+    background: pink;
+    padding: 30px;
+    text-align: center;
+    border-width: 4px;
+    border-color: rgb(233, 165, 176);
+    border-style: dashed;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.formulario_input {
+    padding: 6px 10px;
+    width: 90%;
+    background: rgb(252, 242, 223);
+    color: brown;
+    margin: 4px;
+    border-color: pink;
+    border-bottom: 2px dashed rgb(209, 223, 247);
+}
+
+.texto_explicativo_formulario {
+    color: rgb(204, 122, 136);
+    font-family: "fantasy", Georgia, Times New Roman, Times, serif;
+    font-size: 15px;
+    font-weight: 600;
+    font-style: normal;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.2;
+    text-transform: capitalize;
+}
+
+.formulario_submit {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgb(236, 243, 243);
+    color: grey;
+    width: 30%;
+    border-color: azure;
+}
+
+.box1 {
+    background: rgb(252, 242, 223);
+    padding: 1px;
+    margin-top: 10px;
+    border-bottom: 4px dotted rgb(233, 165, 176);
+    border-radius: 4px;
+}
+
+.box {
+    background: rgb(255, 203, 212);
+    width: 95%;
+    max-width: 900px;         /* evita que crezca demasiado en pantallas grandes */
+    aspect-ratio: 1 / 1.414;  /* proporción aproximada de hoja A4 vertical */
+    margin: 10px auto;
+    border: 3px solid rgb(233, 165, 176);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Canvas PDF */
+.box canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;  /* mantiene proporción dentro del contenedor */
+    border: 3px outset rgb(233, 165, 176);
+    box-sizing: border-box;
+}
+
+/* Controles PDF */
+.pdf-controls {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.pdf-controls button {
+    background: rgb(171, 88, 102);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin: 0 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pdf-controls button:disabled {
+    background: grey;
+    cursor: default;
+}
+
+.page-info {
+    font-family: "fantasy", Georgia, serif;
+    font-weight: bold;
+    color: rgb(204, 122, 136);
+}

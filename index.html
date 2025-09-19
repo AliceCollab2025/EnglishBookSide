@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EnglishBook</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- PDF.js desde cdnjs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+
+    <style>
+        /* Ajustar el canvas para que ocupe todo el .box */
+        .box canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+            border: 3px outset rgb(233, 165, 176);
+            box-sizing: border-box;
+        }
+
+        /* Estilos para botones */
+        .pdf-controls {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .pdf-controls button {
+            background: rgb(171, 88, 102);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin: 0 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .pdf-controls button:disabled {
+            background: grey;
+            cursor: default;
+        }
+
+        .page-info {
+            font-family: "fantasy", Georgia, serif;
+            font-weight: bold;
+            color: rgb(204, 122, 136);
+        }
+    </style>
+</head>
+<body>
+    <form class="formulario">
+        <h1>LIBRO DE INGLÉS</h1>
+        <p class="texto_explicativo_formulario">
+            Aquí podréis descargar el libro de inglés, perdón por las molestias.
+        </p>
+        <a href="pdf/English_File_5th_Edition_Intermediate_Students_Book.pdf" download>
+            Descargar Students Book
+        </a>
+        <a href="pdf/English_File_5th_Edition_Intermediate_Workbook.pdf" download>
+            Descargar Students Workbook
+        </a>
+    </form>
+
+    <div class="box1"></div>
+
+    <!-- PDF Viewer 1 -->
+    <div class="box" id="pdf-container-1">
+        <canvas id="pdf-render-1"></canvas>
+        <div class="pdf-controls">
+            <button id="prev-1">Anterior</button>
+            <span class="page-info" id="page-num-1"></span> / <span id="page-count-1"></span>
+            <button id="next-1">Siguiente</button>
+        </div>
+    </div>
+
+    <!-- PDF Viewer 2 -->
+    <div class="box" id="pdf-container-2">
+        <canvas id="pdf-render-2"></canvas>
+        <div class="pdf-controls">
+            <button id="prev-2">Anterior</button>
+            <span class="page-info" id="page-num-2"></span> / <span id="page-count-2"></span>
+            <button id="next-2">Siguiente</button>
+        </div>
+    </div>
+
+    <div class="box">
+        <p class="texto_explicativo_formulario">
+            Sorry, espero que funcione.
+        </p>
+    </div>
+
+<script>
+    const pdfjsLib = window['pdfjsLib'];
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    function setupPdfViewer(pdfUrl, canvasId, prevBtnId, nextBtnId, pageNumId, pageCountId, containerId) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById(containerId);
+
+        const prevBtn = document.getElementById(prevBtnId);
+        const nextBtn = document.getElementById(nextBtnId);
+        const pageNumSpan = document.getElementById(pageNumId);
+        const pageCountSpan = document.getElementById(pageCountId);
+
+        let pdfDoc = null;
+        let currentPage = 1;
+        let totalPages = 0;
+
+        async function renderPage(num) {
+            const page = await pdfDoc.getPage(num);
+            const viewport = page.getViewport({ scale: 1 });
+            const scale = container.clientWidth / viewport.width;
+            const scaledViewport = page.getViewport({ scale: scale });
+
+            canvas.width = scaledViewport.width;
+            canvas.height = scaledViewport.height;
+
+            const renderContext = {
+                canvasContext: ctx,
+                viewport: scaledViewport
+            };
+
+            await page.render(renderContext).promise;
+
+            pageNumSpan.textContent = num;
+            pageCountSpan.textContent = totalPages;
+
+            prevBtn.disabled = (num <= 1);
+            nextBtn.disabled = (num >= totalPages);
+        }
+
+        function queueRenderPage(num) {
+            if (num < 1 || num > totalPages) return;
+            currentPage = num;
+            renderPage(currentPage);
+        }
+
+        pdfjsLib.getDocument(pdfUrl).promise.then(doc => {
+            pdfDoc = doc;
+            totalPages = pdfDoc.numPages;
+            renderPage(currentPage);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentPage <= 1) return;
+            queueRenderPage(currentPage - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentPage >= totalPages) return;
+            queueRenderPage(currentPage + 1);
+        });
+    }
+
+    // Inicializar visores de PDF
+    console.log("Cargando visor 1...");
+    setupPdfViewer(
+        'pdf/English_File_5th_Edition_Intermediate_Students_Book.pdf',
+        'pdf-render-1', 'prev-1', 'next-1', 'page-num-1', 'page-count-1', 'pdf-container-1'
+    );
+
+    console.log("Cargando visor 2...");
+    setupPdfViewer(
+        'pdf/English_File_5th_Edition_Intermediate_Workbook.pdf',
+        'pdf-render-2', 'prev-2', 'next-2', 'page-num-2', 'page-count-2', 'pdf-container-2'
+    );
+</script>
+</body>
+</html>
